@@ -1,10 +1,10 @@
-FROM docker.io/debian:bookworm AS build
+FROM docker.io/debian:trixie-slim AS build
 
 ARG KUBECTL_RELEASE
 ARG TARGETPLATFORM
 
 RUN apt-get update \
-  && apt-get install -y apt-transport-https ca-certificates curl gnupg
+  && apt-get install -y apt-transport-https ca-certificates curl gnupg jq
 
 WORKDIR /bin
 
